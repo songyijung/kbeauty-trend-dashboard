@@ -18,7 +18,14 @@ from pytrends.request import TrendReq
 
 # ── 설정 ──────────────────────────────────────────────────────────────────────
 
-YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "")
+# 로컬: .env / Streamlit Cloud: st.secrets 둘 다 지원
+def _get_secret(key: str) -> str:
+    try:
+        return st.secrets[key]
+    except Exception:
+        return os.environ.get(key, "")
+
+YOUTUBE_API_KEY = _get_secret("YOUTUBE_API_KEY")
 YOUTUBE_BASE = "https://www.googleapis.com/youtube/v3"
 DEFAULT_KEYWORDS = ["올리브영", "olive young", "k-beauty", "korean cosmetic"]
 
